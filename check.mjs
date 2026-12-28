@@ -8,7 +8,6 @@ const root = fileURLToPath(new URL('./docs/', import.meta.url));
 const all = readdirSync(root, { recursive: true }).map(String).filter((f) => statSync(join(root, f)).isFile());
 const pages = all.filter((f) => f.endsWith('.html'));
 const html = Object.fromEntries(pages.map((f) => [f, readFileSync(join(root, f), 'utf8')]));
-const css = readFileSync(join(root, 'site.css'), 'utf8');
 const problems = [];
 const used = new Set(['index.html', '404.html', 'site.css', 'CNAME', '.nojekyll', 'fonts/OFL.txt']);
 const outside = new Set();
@@ -51,9 +50,10 @@ for (const page of pages) {
   if (/<script|<iframe|<form/.test(text)) problems.push(`${page}: has a script, frame or form, and the privacy page says there's nothing like that`);
   const canonical = text.match(/rel="canonical" href="https:\/\/polzinproductions\.com([^"]*)"/)?.[1];
   if (page !== '404.html' && (!canonical || file(canonical) !== page)) problems.push(`${page}: the canonical address isn't its own`);
-  for (const tag of ['header', 'footer']) if (part(page, tag) !== part('index.html', tag)) problems.push(`${page}: its ${tag} isn't the same as the front page's`);
+  if (page !== 'index.html') for (const tag of ['header', 'footer']) if (part(page, tag) !== part('apps/index.html', tag)) problems.push(`${page}: its ${tag} isn't the same as the apps page's`);
 }
-for (const [, address] of css.matchAll(/url\(([^)]+)\)/g)) follow('site.css', address);
+for (const sheet of ['site.css', 'curtain.css']) for (const [, address] of readFileSync(join(root, sheet), 'utf8').matchAll(/url\(([^)]+)\)/g)) follow(sheet, address);
+for (const path of ['/gladiators/support/', '/gladiators/privacy/', '/tuesday/support/', '/tuesday/privacy/']) if (!file(path)) problems.push(`${path}: the app stores link here, and it's gone`);
 for (const f of all) if (!used.has(f)) problems.push(`${f}: nothing uses it`);
 
 if (process.argv.includes('--live')) {
