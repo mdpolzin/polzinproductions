@@ -11,15 +11,19 @@ const parts = article?.match(/^<h1>Privacy policy<\/h1><p class="legal-meta">(?:
 if (!res.ok || !parts) throw new Error(`${from} isn't the privacy policy, or its layout has changed (${res.status})`);
 const [, status, date, body] = parts;
 
-const columns = [...body.matchAll(/<th>(.*?)<\/th>/g)].map(([, name]) => name);
-let cell = 0;
+// On a phone a table turns into a list, so each cell carries its column's name, and the roles keep it a table to a screen reader.
+const label = (table) => {
+  const columns = [...table.matchAll(/<th(?: [^>]*)?>(.*?)<\/th>/g)].map(([, name]) => name);
+  let cell = 0;
+  return table
+    .replace('<table>', '<table role="table">')
+    .replace(/<tr>/g, '<tr role="row">')
+    .replace(/<th(?=[ >])/g, '<th role="columnheader"')
+    .replace(/<td/g, () => `<td role="cell" data-column="${columns[cell++ % columns.length]}"`);
+};
 const policy = body
   .replace(/<(\/?)h3/g, '<$1h2')
-  // On a phone the table turns into a list, so each cell carries its column's name, and the roles keep it a table to a screen reader.
-  .replace(/<table>/g, '<table role="table">')
-  .replace(/<tr>/g, '<tr role="row">')
-  .replace(/<th>/g, '<th role="columnheader">')
-  .replace(/<td>/g, () => `<td role="cell" data-column="${columns[cell++ % columns.length]}">`)
+  .replace(/<table>.*?<\/table>/gs, label)
   // The policy talks about codes like [PHONE_1]. In plain brackets, check.mjs would take one for a gap somebody forgot to fill in.
   .replace(/\[/g, '&#91;').replace(/\]/g, '&#93;');
 

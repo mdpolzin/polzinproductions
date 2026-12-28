@@ -23,6 +23,8 @@ EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, a
 node evenload-privacy.mjs
 ```
 
+Until evenloadapp.com is up, that stops with an error, so add the test site's privacy address to the end of it.
+
 ## Look at it on your computer
 
 ```bash
