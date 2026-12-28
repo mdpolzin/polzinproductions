@@ -17,13 +17,15 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 
 EvenLoad is the main thing, so it's the front page. The games are one click away.
 
-EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, and terms. The privacy policy here is a copy of that one, so don't edit it here. When it changes there, bring the change over:
+EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, and terms. The privacy policy here is a copy of that one, so don't edit it here. A [daily job](https://github.com/mdpolzin/polzinproductions/actions/workflows/evenload-privacy.yml) copies it over early each morning if it has changed, and publishes it. To do it right away, press **Run workflow** on that page, or run this and push:
 
 ```bash
 node evenload-privacy.mjs
 ```
 
-Until evenloadapp.com is up, that stops with an error, so add the test site's privacy address to the end of it.
+- Until evenloadapp.com is up, the policy comes from EvenLoad's test site. Once it's up, the job uses it by itself. Then take the test site's address out of `evenload-privacy.mjs` and delete this line.
+- If a copy fails, the page stays as it was and GitHub emails the owner.
+- GitHub turns the job off when nothing in this repo has changed for 60 days. To turn it back on, press **Enable workflow** on the job's page, linked above.
 
 ## Look at it on your computer
 

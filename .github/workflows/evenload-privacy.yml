@@ -1,0 +1,52 @@
+# Copies EvenLoad's privacy policy onto this site every day, if it has changed.
+name: EvenLoad privacy policy
+
+on:
+  schedule:
+    - cron: '23 9 * * *' # early morning in Minnesota
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [evenload-privacy.mjs, .github/workflows/evenload-privacy.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: evenload-privacy
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # Re-running a failed job would otherwise start from the older commit, and its push would be refused.
+
+      - name: Copy the policy
+        run: node evenload-privacy.mjs
+
+      - name: Save it if it changed
+        run: |
+          if git diff --quiet; then exit; fi
+          node check.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Copy EvenLoad's latest privacy policy" docs/evenload/privacy/index.html
+          git push
+
+      # GitHub doesn't publish what a job pushes until it's asked to. This also catches a day when publishing failed.
+      - name: Publish it if the live page is different
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live() { curl -sfm 5 https://polzinproductions.com/evenload/privacy/ | cmp -s - docs/evenload/privacy/index.html; }
+          if live; then echo 'The live page is up to date.'; exit; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for _ in {1..40}; do
+            sleep 15
+            if live; then echo 'The new page is live.'; exit; fi
+          done
+          echo '::error::The live page is down, or still different from docs/evenload/privacy/index.html.'
+          exit 1
