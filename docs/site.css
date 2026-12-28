@@ -76,7 +76,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .poster.p-tuesday .pixel-title { display: grid; justify-items: center; gap: 10px; font-size: 40.5px; }
 .poster .calendar { padding-inline: 0.16em; font-size: min(81px, 22vw); line-height: 0.6; }
 .p-minotaur { --sky: #2f7fc4; --ground: #ecca94; --title: #ffd23f; }
-.poster.p-minotaur .pixel-title { filter: drop-shadow(3px 0 #1c2450) drop-shadow(-3px 0 #1c2450) drop-shadow(0 3px #1c2450) drop-shadow(0 -3px #1c2450) drop-shadow(0 3px #1c2450); }
+.poster.p-minotaur .pixel-title { margin-top: 10px; font-size: min(72px, 18.5vw); filter: drop-shadow(3px 0 #1c2450) drop-shadow(-3px 0 #1c2450) drop-shadow(0 3px #1c2450) drop-shadow(0 -3px #1c2450) drop-shadow(0 3px #1c2450); }
 .p-volcano { --sky: #4d205d; --ground: #efb972; --title: #ffc83c; }
 .poster.p-volcano .art { width: 100%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
 @media (prefers-reduced-motion: no-preference) {
@@ -91,7 +91,7 @@ a:hover { text-decoration-thickness: 0.16em; }
   .posters li { grid-column: span 2; }
   .posters li.wide { grid-column: span 3; }
   .wide .poster { height: 620px; }
-  .wide .pixel-title { font-size: round(down, clamp(63px, 6.4vw, 81px), 9px); }
+  .poster.p-minotaur .pixel-title { font-size: round(down, clamp(99px, 8.1vw, 117px), 9px); }
   .wide .fat-title { font-size: clamp(72px, 6.6vw, 84px); }
   .p-minotaur { --s: 3; }
   .poster.p-minotaur .art { bottom: -16px; margin-left: 42px; }
@@ -124,6 +124,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .minotaur { --bg: #1c2450; --ink: #f4f1e6; --link: #ffd23f; }
 .minotaur .pixel-title, .minotaur .facts h2 { color: #ffd23f; }
 .minotaur h1 + p { margin-top: 20px; }
+.minotaur.game .pixel-title { font-size: min(10rem, (100vw - 48px) / 4); }
 
 .volcano { --bg: #4a2152; --ink: #fff3e2; --link: #ffc83c; }
 .volcano .fat-title, .volcano .facts h2 { color: #ffc83c; }

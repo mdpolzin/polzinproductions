@@ -9,8 +9,8 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 | EvenLoad | `docs/evenload/` |
 | My Uncle's Gladiators, with its help and privacy pages | `docs/gladiators/` |
 | The Interminable Tuesday, with its help and privacy pages | `docs/tuesday/` |
-| The Minotaur's Gift Shop | `docs/minotaur/` |
-| A Perfectly Good Volcano | `docs/volcano/` |
+| Minotower | `docs/minotaur/` |
+| Henchmen Wanted | `docs/volcano/` |
 | Contact | `docs/contact/` |
 | This website's privacy page | `docs/privacy/` |
 | Page not found | `docs/404.html` |
