@@ -4,9 +4,8 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 
 | Page | File |
 |---|---|
-| Front page, which is a closed curtain and a way in | `docs/index.html` |
-| Every app | `docs/apps/` |
-| EvenLoad | `docs/evenload/` |
+| Front page, which is EvenLoad | `docs/index.html` |
+| The games, all on one page | `docs/games/` |
 | My Uncle's Gladiators, with its help and privacy pages | `docs/gladiators/` |
 | The Interminable Tuesday, with its help and privacy pages | `docs/tuesday/` |
 | Minotower | `docs/minotaur/` |
@@ -14,6 +13,8 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 | Contact | `docs/contact/` |
 | This website's privacy page | `docs/privacy/` |
 | Page not found | `docs/404.html` |
+
+EvenLoad is the main thing, so it's the front page. The games are one click away.
 
 EvenLoad's help, privacy policy, and terms are on its own site, evenloadapp.com.
 
@@ -27,11 +28,10 @@ Then open http://localhost:8000. Opening the files directly doesn't work, becaus
 
 ## Change it
 
-- Edit the HTML. The header and footer are the same on every page but the front one, so a change to one goes on all of them.
-- Colors and type are in `docs/site.css`. Each app has its own colors there.
-- The front page's curtain is in `docs/curtain.css`. It goes up when you go into the apps page, so that page uses the file too.
-- A new app needs a page, a poster on `docs/apps/`, a link in the footer, and its name on the contact page. The number of games is in the footer, and in the descriptions at the top of the front page and the apps page. The apps page's description names them too.
-- When you change the front page, make `docs/img/share.png` again. It's the picture people see when somebody shares a link, 1200 by 630.
+- Edit the HTML. The header and footer are the same on every page, so a change to one goes on all of them.
+- Colors and type are in `docs/site.css`. The games' pages are marked `class="show"`, which gives them the theater curtain, and each game has its own colors.
+- A new game needs a page, a poster on `docs/games/`, its name in that page's two descriptions, and its name on the contact page.
+- When you change the front page, make `docs/img/share.png` again. It's the picture people see when somebody shares a link, 1200 by 630. The games' pages use `docs/img/share-games.png`.
 - When a privacy page changes, change its date too.
 - The app stores link to the games' help and privacy pages, so don't move them.
 
