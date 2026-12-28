@@ -44,7 +44,7 @@ To set that up:
 
 1. In the repository's Settings, under Pages, choose "Deploy from a branch", then `main` and `/docs`.
 2. The custom domain is `polzinproductions.com`. It's in `docs/CNAME`.
-3. Where the domain's registered, point `polzinproductions.com` at GitHub with four A records: 185.199.108.153, 185.199.109.153, 185.199.110.153, and 185.199.111.153. Point `www` at `mdpolzin.github.io` with a CNAME record. Leave the MX and TXT records alone, because email uses them.
+3. Where the domain's registered (Porkbun), delete the two records whose answer is `uixie.porkbun.com`, which show the parked page. Then point `polzinproductions.com` at GitHub with four A records: 185.199.108.153, 185.199.109.153, 185.199.110.153, and 185.199.111.153. Point `www` at `mdpolzin.github.io` with a CNAME record. Leave the MX and TXT records alone, because email uses them.
 4. When GitHub has the certificate, turn on "Enforce HTTPS".
 
 The website's privacy page says GitHub hosts it. If that changes, change the page.
