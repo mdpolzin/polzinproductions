@@ -28,15 +28,15 @@
 .cast img { flex: none; }
 .cast .px { width: calc(var(--w) * var(--k)); }
 .cast .mark { width: calc(52 * var(--k)); image-rendering: auto; }
-.cast .villain { width: calc(40 * var(--k)); image-rendering: auto; }
+.cast .villain { width: calc(53.5 * var(--k)); image-rendering: auto; }
 
 .apron { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; padding: 8px 16px; background: var(--navy); color: #dfe4ff; font-size: 1rem; }
 .apron ul { display: flex; gap: 24px; padding: 0; list-style: none; }
 .apron a { display: block; padding-block: 10px; color: #fff; }
 
-@media (max-width: 1079px) { .cast .mark { display: none; } }
-@media (max-width: 879px) { .cast img:nth-child(4) { display: none; } }
-@media (max-width: 479px) { .cast .villain { display: none; } }
+@media (max-width: 1119px) { .cast .mark { display: none; } }
+@media (max-width: 919px) { .cast img:nth-child(4) { display: none; } }
+@media (max-width: 539px) { .cast .villain { display: none; } }
 @media (max-height: 520px) { .splash { --k: 2px; } .go { font-size: 27px; } }
 @media (min-width: 760px) { .go { padding: 14px 28px 20px; } .apron { padding-inline: var(--edge); } }
 @media (min-width: 760px) and (min-height: 820px) {

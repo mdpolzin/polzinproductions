@@ -140,6 +140,9 @@ a:hover { text-decoration-thickness: 0.16em; }
 .tuesday.game .pixel-title { font-size: min(clamp(3rem, 8vw, 5.75rem), (100vw - 48px) / 4.7); }
 .game .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 12px; }
 .game .gallery .shot { border-radius: 6px; }
+.game .gallery.wide { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding-bottom: 0; }
+/* On a phone, just the island. The panel beside it would be too small to read. */
+@media (max-width: 759px) { .game .gallery.wide .board { aspect-ratio: 606 / 390; object-fit: cover; object-position: 0 0; } }
 .facts { display: grid; gap: 40px 64px; }
 .facts h2 { margin-bottom: 8px; font: 400 2.25rem / 1 'Jersey 15', 'Jersey stand-in', monospace; }
 .facts p + p { margin-top: 12px; }
@@ -147,7 +150,11 @@ a:hover { text-decoration-thickness: 0.16em; }
 .volcano .facts h2 { font: 400 1.75rem / 1.1 'Lilita One', system-ui, sans-serif; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 0; list-style: none; }
 .links a { display: block; padding-block: 8px; }
-@media (min-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) {
+  .facts { grid-template-columns: 1fr 1fr; }
+  .game .gallery.wide { grid-template-columns: 1fr 1fr; }
+  .game .gallery.wide .shot:first-child { grid-column: 1 / -1; }
+}
 
 /* Pages that are mostly words */
 .bar { background: var(--bg); color: var(--ink); }
