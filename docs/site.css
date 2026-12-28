@@ -163,4 +163,18 @@ a:hover { text-decoration-thickness: 0.16em; }
 .text .px { margin-bottom: 28px; }
 .text h2 + p { margin-top: 6px; }
 .text .date { color: #55615c; }
+.text ul { margin-top: 12px; padding-left: 1.25em; }
+.text li + li { margin-top: 8px; }
+.text table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+.text th:first-child { width: 24%; }
+.text th, .text td { padding: 10px 16px 10px 0; border-bottom: 1px solid #d9cfc3; text-align: left; vertical-align: top; }
+@media (max-width: 599px) {
+  .text thead { position: absolute; clip-path: inset(50%); }
+  .text tr, .text td { display: block; }
+  .text tr { padding-block: 14px; border-bottom: 1px solid #d9cfc3; }
+  .text td { padding: 0; border: 0; }
+  .text td:first-child { font-size: 1.125rem; font-weight: 700; }
+  .text td + td { margin-top: 6px; }
+  .text td + td::before { content: attr(data-column) ": "; font-weight: 700; }
+}
 .text .big { margin-top: 20px; font-size: clamp(1.25rem, 3.4vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; }

@@ -53,7 +53,7 @@ for (const page of pages) {
   for (const tag of ['header', 'footer']) if (part(page, tag) !== part('index.html', tag)) problems.push(`${page}: its ${tag} isn't the same as the front page's`);
 }
 for (const [, address] of readFileSync(join(root, 'site.css'), 'utf8').matchAll(/url\(([^)]+)\)/g)) follow('site.css', address);
-for (const path of ['/gladiators/support/', '/gladiators/privacy/', '/tuesday/support/', '/tuesday/privacy/']) if (!file(path)) problems.push(`${path}: the app stores link here, and it's gone`);
+for (const path of ['/privacy/', '/evenload/privacy/', '/gladiators/support/', '/gladiators/privacy/', '/tuesday/support/', '/tuesday/privacy/']) if (!file(path)) problems.push(`${path}: the app stores link here, and it's gone`);
 for (const f of all) if (!used.has(f)) problems.push(`${f}: nothing uses it`);
 
 if (process.argv.includes('--live')) {

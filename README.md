@@ -11,12 +11,17 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 | Minotower | `docs/minotaur/` |
 | Henchmen Wanted | `docs/volcano/` |
 | Contact | `docs/contact/` |
-| This website's privacy page | `docs/privacy/` |
+| EvenLoad's privacy policy | `docs/evenload/privacy/` |
+| Every privacy policy in one list, and this website's own | `docs/privacy/` |
 | Page not found | `docs/404.html` |
 
 EvenLoad is the main thing, so it's the front page. The games are one click away.
 
-EvenLoad's help, privacy policy, and terms are on its own site, evenloadapp.com.
+EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, and terms. The privacy policy here is a copy of that one, so don't edit it here. When it changes there, bring the change over:
+
+```bash
+node evenload-privacy.mjs
+```
 
 ## Look at it on your computer
 
@@ -32,8 +37,9 @@ Then open http://localhost:8000. Opening the files directly doesn't work, becaus
 - Colors and type are in `docs/site.css`. The games' pages are marked `class="show"`, which gives them the theater curtain, and each game has its own colors.
 - A new game needs a page, a poster on `docs/games/`, its name in that page's two descriptions, and its name on the contact page.
 - When you change the front page, make `docs/img/share.png` again. It's the picture people see when somebody shares a link, 1200 by 630. The games' pages use `docs/img/share-games.png`.
-- When a privacy page changes, change its date too.
-- The app stores link to the games' help and privacy pages, so don't move them.
+- When a privacy page changes, change its date too. EvenLoad's brings its own date.
+- A new app needs a privacy policy of its own, and a link to it on `docs/privacy/`.
+- The app stores link to the privacy pages and the games' help pages, so don't move them.
 
 Then check it (this needs Node 22 or newer):
 
