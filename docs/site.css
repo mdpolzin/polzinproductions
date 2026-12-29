@@ -2,7 +2,6 @@
 
 @font-face { font-family: 'Familjen Grotesk'; font-weight: 400 700; font-display: swap; src: url(/fonts/familjen-grotesk.woff2) format('woff2'); }
 @font-face { font-family: 'Jersey 15'; font-display: swap; src: url(/fonts/jersey-15.woff2) format('woff2'); }
-@font-face { font-family: 'Lilita One'; font-display: swap; src: url(/fonts/lilita-one.woff2) format('woff2'); }
 /* Holds Jersey 15's place while it loads. It's about as wide, so nothing jumps. */
 @font-face { font-family: 'Jersey stand-in'; src: local('Courier New'), local('Courier'), local('Menlo'), local('Droid Sans Mono'), local('DejaVu Sans Mono'), local('Liberation Mono'); size-adjust: 64%; }
 
@@ -83,7 +82,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .poster { --s: 2; position: relative; display: block; height: 520px; padding: 28px 4px 0; overflow: hidden; border: 8px solid #fff; background: linear-gradient(var(--ground), var(--ground)) 0 100% / 100% 24px no-repeat var(--sky); box-shadow: 0 8px 0 #15123a; color: var(--title); text-align: center; text-decoration: none; }
 .poster:focus-visible { outline-color: #fff; }
 .poster h2 { position: relative; z-index: 1; text-wrap: balance; }
-.poster .pixel-title, .poster .fat-title { font-size: min(54px, 13.85vw); }
+.poster .pixel-title { font-size: min(54px, 13.85vw); }
 .poster .art { position: absolute; bottom: 20px; left: 50%; max-width: none; transform: translateX(-50%); }
 .posters .snipe { position: relative; z-index: 1; width: fit-content; margin: -26px 20px 0 auto; padding: 7px 12px 8px; background: #ffd35a; box-shadow: 0 4px 0 #15123a; color: #2b0616; font: 400 27px / 1 'Jersey 15', 'Jersey stand-in', monospace; transform: rotate(-3deg); pointer-events: none; }
 .p-gladiators { --sky: #f0a060; --ground: #d8bc84; --title: #5c1524; }
@@ -92,8 +91,9 @@ a:hover { text-decoration-thickness: 0.16em; }
 .poster .calendar { padding-inline: 0.16em; font-size: min(81px, 22vw); line-height: 0.6; }
 .p-minotaur { --sky: #2f7fc4; --ground: #ecca94; --title: #ffd23f; }
 .poster.p-minotaur .pixel-title { margin-top: 10px; font-size: min(72px, 18.5vw); filter: drop-shadow(3px 0 #1c2450) drop-shadow(-3px 0 #1c2450) drop-shadow(0 3px #1c2450) drop-shadow(0 -3px #1c2450) drop-shadow(0 3px #1c2450); }
-.p-volcano { --sky: #4d205d; --ground: #efb972; --title: #ffc83c; }
-.poster.p-volcano .art { width: 100%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+.p-volcano { --sky: #3b1742; --ground: #f0c684; --title: #ffc83c; }
+.poster.p-volcano .pixel-title { font-size: min(67.5px, 17.3vw); filter: drop-shadow(3px 0 #2b1231) drop-shadow(-3px 0 #2b1231) drop-shadow(0 3px #2b1231) drop-shadow(0 -3px #2b1231) drop-shadow(0 3px #2b1231); }
+.poster.p-volcano .art { bottom: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .poster, .snipe { transition: transform 0.18s ease-out; }
   .poster:hover { transform: rotate(-0.8deg) translateY(-6px); }
@@ -112,7 +112,6 @@ a:hover { text-decoration-thickness: 0.16em; }
 
 .gladiators { --bg: #34162a; --ink: #fdeedd; --link: #ffd645; }
 .pixel-title { font: 400 clamp(3.5rem, 11vw, 8rem) / 0.75 'Jersey 15', 'Jersey stand-in', monospace; }
-.fat-title { font: 400 clamp(2.75rem, 8.5vw, 6.5rem) / 0.95 'Lilita One', system-ui, sans-serif; }
 .gladiators .pixel-title { color: #ffd645; }
 
 .tuesday { --bg: #17464f; --ink: #f3fbfa; --link: #ffffff; }
@@ -125,7 +124,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .minotaur.game .pixel-title { font-size: min(10rem, (100vw - 48px) / 4); }
 
 .volcano { --bg: #4a2152; --ink: #fff3e2; --link: #ffc83c; }
-.volcano .fat-title, .volcano .facts h2 { color: #ffc83c; }
+.volcano .pixel-title, .volcano .facts h2 { color: #ffc83c; }
 
 /* A game's own page */
 .game > .in { gap: 40px; }
@@ -134,19 +133,15 @@ a:hover { text-decoration-thickness: 0.16em; }
 .game .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 12px; }
 .game .gallery .shot { border-radius: 6px; }
 .game .gallery.wide { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; padding-bottom: 0; }
-/* On a phone, just the island. The panel beside it would be too small to read. */
-@media (max-width: 759px) { .game .gallery.wide .board { aspect-ratio: 606 / 390; object-fit: cover; object-position: 0 0; } }
 .facts { display: grid; gap: 40px 64px; }
 .facts h2 { margin-bottom: 8px; font: 400 2.25rem / 1 'Jersey 15', 'Jersey stand-in', monospace; }
 .facts p + p { margin-top: 12px; }
 .gladiators .facts h2 { color: #ffd645; }
-.volcano .facts h2 { font: 400 1.75rem / 1.1 'Lilita One', system-ui, sans-serif; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 0; list-style: none; }
 .links a { display: block; padding-block: 8px; }
 @media (min-width: 760px) {
   .facts { grid-template-columns: 1fr 1fr; }
   .game .gallery.wide { grid-template-columns: 1fr 1fr; }
-  .game .gallery.wide .shot:first-child { grid-column: 1 / -1; }
 }
 
 /* Pages that are mostly words */
