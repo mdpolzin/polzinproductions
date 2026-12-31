@@ -5,11 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const site = 'https://evenloadapp.com';
 const to = new URL('./docs/evenload/privacy/index.html', import.meta.url);
 
-const res = await fetch(process.argv[2] ?? `${site}/privacy`).catch((e) => {
-  // Until evenloadapp.com has an address, its test site has the policy. Take this out once it does.
-  if (e.cause?.code === 'ENOTFOUND' && !process.argv[2]) return fetch('https://dev.evenloadapp.com/privacy');
-  throw e;
-});
+const res = await fetch(process.argv[2] ?? `${site}/privacy`);
 const article = (await res.text()).match(/<article[^>]*>(.*)<\/article>/s)?.[1];
 const parts = article?.match(/^<h1>Privacy policy<\/h1><p class="legal-meta">(?:<span class="tag">(\w+)<\/span>)?(Last updated <time[^>]*>[^<]+<\/time>)<\/p>(.*)$/s);
 if (!res.ok || !parts) throw new Error(`${res.url} isn't the privacy policy, or its layout has changed (${res.status})`);

@@ -23,7 +23,6 @@ EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, a
 node evenload-privacy.mjs
 ```
 
-- Until evenloadapp.com is up, the policy comes from EvenLoad's test site. Once it's up, the job uses it by itself. Then take the test site's address out of `evenload-privacy.mjs` and delete this line.
 - If a copy fails, the page stays as it was and GitHub emails the owner.
 - GitHub turns the job off when nothing in this repo has changed for 60 days. To turn it back on, press **Enable workflow** on the job's page, linked above.
 
