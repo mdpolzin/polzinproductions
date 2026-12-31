@@ -66,6 +66,16 @@ To set that up:
 
 The website's privacy page says GitHub hosts it. If that changes, change the page.
 
+## The Google Play developer page
+
+The pictures for the company's page on Google Play are in `google-play`. They aren't part of the website. Upload them in Play Console on the [developer page settings](https://play.google.com/console/developers/account/public-details), once the first app is published.
+
+| | Now, with the games | When EvenLoad ships |
+|---|---|---|
+| Icon | `google-play/icon.png` | The same one |
+| Header | `google-play/header.png` | `google-play/header-evenload.png` |
+| Promotional text | My Uncle’s Gladiators, The Interminable Tuesday, and soon EvenLoad. | Chores, dates, lists and manuals for the whole household, with everyone carrying their share. |
+
 ## Fonts
 
 The fonts are in `docs/fonts`, under the SIL Open Font License (`docs/fonts/OFL.txt`).
