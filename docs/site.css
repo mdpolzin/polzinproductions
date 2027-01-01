@@ -50,8 +50,8 @@ a:hover { text-decoration-thickness: 0.16em; }
 /* The front page */
 .front h1, .front .lead { font-weight: 600; line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
 .front h2 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); letter-spacing: -0.02em; }
-.hire { padding-block: clamp(40px, 8vw, 104px) clamp(48px, 7vw, 88px); }
-.hire h1 { max-width: 15em; font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.hire { padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 88px); }
+.hire h1 { max-width: 12em; font-size: clamp(2.5rem, 6vw, 4.5rem); }
 .hire p { max-width: 30em; margin-top: 24px; font-size: 1.25rem; }
 .hire .go { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; font-size: 1.125rem; }
 .button { display: inline-block; padding: 14px 22px; border-radius: 12px; background: var(--link); color: #fff; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
@@ -63,7 +63,7 @@ a:hover { text-decoration-thickness: 0.16em; }
 .ours .words { display: grid; gap: 18px; align-content: center; justify-items: start; }
 .ours h2 img { margin-left: -5px; }
 .ours .words p { max-width: 27em; }
-.ours .words .lead { max-width: 13em; font-size: clamp(2rem, 3.8vw, 3rem); }
+.ours .words .lead { max-width: 13em; font-size: clamp(1.625rem, 2.8vw, 2.25rem); }
 .ours .when { font-weight: 700; }
 .ours .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: min(78vw, 620px); }
 .ours .shots img { width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px #cfd6c8; }
