@@ -195,3 +195,8 @@ a:hover { text-decoration-thickness: 0.16em; }
   .text td + td::before { content: attr(data-column) ": "; font-weight: 700; }
 }
 .text .big { margin-top: 20px; font-size: clamp(1.25rem, 3.4vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; }
+.me > img { display: block; width: 100%; height: auto; margin-bottom: 32px; border-radius: 16px; }
+@media (min-width: 900px) {
+  .me { display: grid; grid-template-columns: 19rem 1fr; gap: 64px; align-items: start; width: min(62rem, 100% - 2 * var(--edge)); }
+  .me > img { aspect-ratio: 1; margin: 8px 0 0; object-fit: cover; object-position: 12% 0; }
+}
