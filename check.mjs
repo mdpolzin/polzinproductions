@@ -59,7 +59,8 @@ for (const f of all) if (!used.has(f)) problems.push(`${f}: nothing uses it`);
 if (process.argv.includes('--live')) {
   await Promise.all([...outside].map(async (url) => {
     const res = await fetch(url, { signal: AbortSignal.timeout(15000) }).catch((e) => ({ ok: false, status: e.cause?.code ?? e.name }));
-    if (!res.ok) problems.push(`${url}: ${res.status}`);
+    // LinkedIn answers 999 to anything that isn't a browser, whether or not the page is there.
+    if (!res.ok && res.status !== 999) problems.push(`${url}: ${res.status}`);
   }));
 }
 
