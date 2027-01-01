@@ -4,7 +4,9 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 
 | Page | File |
 |---|---|
-| Front page, which is EvenLoad | `docs/index.html` |
+| Front page: hiring Michael, then EvenLoad | `docs/index.html` |
+| What I do | `docs/what-i-do/` |
+| About Michael | `docs/about/` |
 | The games, all on one page | `docs/games/` |
 | My Uncle's Gladiators, with its help and privacy pages | `docs/gladiators/` |
 | The Interminable Tuesday, with its help and privacy pages | `docs/tuesday/` |
@@ -15,7 +17,7 @@ The website for Polzin Productions LLC. It's plain HTML and CSS, with nothing to
 | Every privacy policy in one list, and this website's own | `docs/privacy/` |
 | Page not found | `docs/404.html` |
 
-EvenLoad is the main thing, so it's the front page. The games are one click away.
+The front page says you can hire Michael, then shows EvenLoad, which is its main app. The games are one click away.
 
 EvenLoad has its own site too, evenloadapp.com, with its help, privacy policy, and terms. The privacy policy here is a copy of that one, so don't edit it here. A [daily job](https://github.com/mdpolzin/polzinproductions/actions/workflows/evenload-privacy.yml) copies it over early each morning if it has changed, and publishes it. To do it right away, press **Run workflow** on that page, or run this and push:
 
